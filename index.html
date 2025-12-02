@@ -18,6 +18,20 @@
               'deep-blue': '#0f172a',
               'star-gold': '#ffd700',
               'love-red': '#e11d48',
+            },
+            animation: {
+              'fade-in': 'fadeIn 1s ease-out',
+              'fade-in-down': 'fadeInDown 1s ease-out',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              fadeInDown: {
+                '0%': { opacity: '0', transform: 'translateY(-20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
             }
           }
         }
@@ -48,5 +62,7 @@
 </head>
   <body>
     <div id="root"></div>
+    <!-- 关键修复：添加入口文件引用 -->
+    <script type="module" src="./index.tsx"></script>
   </body>
 </html>

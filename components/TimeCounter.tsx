@@ -26,30 +26,30 @@ const TimeCounter: React.FC = () => {
   }, []);
 
   return (
-    <div className="flex flex-wrap justify-center gap-4 md:gap-8 text-center p-6 glass-panel rounded-2xl mx-4 shadow-2xl border-t border-white/20">
-      <div className="flex flex-col">
+    <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-center p-8 glass-panel rounded-2xl mx-4 shadow-2xl border-t border-white/20">
+      <div className="flex flex-col min-w-[80px]">
         <span className="text-4xl md:text-6xl font-serif font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
           {elapsed.days}
         </span>
-        <span className="text-xs md:text-sm uppercase tracking-widest text-gray-300">Days</span>
+        <span className="text-xs md:text-sm tracking-widest text-gray-300 mt-2">天</span>
       </div>
-      <div className="flex flex-col">
+      <div className="flex flex-col min-w-[80px]">
         <span className="text-4xl md:text-6xl font-serif font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
           {elapsed.hours}
         </span>
-        <span className="text-xs md:text-sm uppercase tracking-widest text-gray-300">Hours</span>
+        <span className="text-xs md:text-sm tracking-widest text-gray-300 mt-2">小时</span>
       </div>
-      <div className="flex flex-col">
+      <div className="flex flex-col min-w-[80px]">
         <span className="text-4xl md:text-6xl font-serif font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
           {elapsed.minutes}
         </span>
-        <span className="text-xs md:text-sm uppercase tracking-widest text-gray-300">Minutes</span>
+        <span className="text-xs md:text-sm tracking-widest text-gray-300 mt-2">分钟</span>
       </div>
-      <div className="flex flex-col">
+      <div className="flex flex-col min-w-[80px]">
         <span className="text-4xl md:text-6xl font-serif font-bold text-star-gold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
           {elapsed.seconds}
         </span>
-        <span className="text-xs md:text-sm uppercase tracking-widest text-gray-300">Seconds</span>
+        <span className="text-xs md:text-sm tracking-widest text-gray-300 mt-2">秒</span>
       </div>
     </div>
   );

@@ -19,21 +19,21 @@ const LoveLetter: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto p-6 md:p-10 relative mt-12 mb-12">
+    <div className="w-full max-w-2xl mx-auto p-6 md:p-10 relative mt-8 mb-12">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-900/80 to-slate-900 z-0 rounded-3xl" />
       
       <div className="relative z-10 flex flex-col items-center space-y-6 text-center">
-        <h2 className="text-3xl font-serif italic text-star-gold">Words for Us</h2>
+        <h2 className="text-2xl md:text-3xl font-serif italic text-star-gold drop-shadow-lg">给我们的情书</h2>
         
         {letter ? (
-          <div className="glass-panel p-8 rounded-xl border border-white/10 shadow-lg animate-fade-in">
-            <p className="font-serif text-lg md:text-xl leading-relaxed text-gray-100 whitespace-pre-line">
+          <div className="glass-panel p-8 rounded-xl border border-white/10 shadow-lg animate-fade-in w-full">
+            <p className="font-serif text-lg md:text-xl leading-relaxed text-gray-100 whitespace-pre-line text-left md:text-center">
               {letter}
             </p>
           </div>
         ) : (
-          <p className="text-gray-400 italic">
-            Tap the heart to let the stars write our story...
+          <p className="text-gray-400 italic font-light">
+            点击爱心，让星空为我们写下一首诗...
           </p>
         )}
 
@@ -41,7 +41,7 @@ const LoveLetter: React.FC = () => {
           onClick={handleGenerate}
           disabled={status === LoadingState.LOADING}
           className={`
-            group flex items-center gap-2 px-8 py-3 rounded-full 
+            group flex items-center gap-2 px-10 py-3 rounded-full 
             transition-all duration-300 shadow-[0_0_20px_rgba(225,29,72,0.4)]
             ${status === LoadingState.LOADING ? 'bg-gray-700 cursor-wait' : 'bg-love-red hover:bg-rose-600 hover:scale-105'}
           `}
@@ -52,12 +52,12 @@ const LoveLetter: React.FC = () => {
             <HeartIcon className="w-5 h-5 text-white group-hover:animate-pulse" />
           )}
           <span className="font-sans font-bold tracking-wide text-white">
-            {status === LoadingState.LOADING ? 'Consulting the Stars...' : 'Write Poem'}
+            {status === LoadingState.LOADING ? '正在倾听...' : '生成情书'}
           </span>
         </button>
         
         {status === LoadingState.ERROR && (
-          <p className="text-red-400 text-sm">The stars are cloudy. Please try again.</p>
+          <p className="text-red-400 text-sm">星空有些阴云，请稍后再试。</p>
         )}
       </div>
     </div>
