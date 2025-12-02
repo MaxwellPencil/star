@@ -3,11 +3,11 @@ import TimeCounter from './components/TimeCounter';
 import LoveLetter from './components/LoveLetter';
 import { generateOilPainting } from './services/geminiService';
 import { LoadingState } from './types';
-import { PhotoIcon } from '@heroicons/react/24/solid';
+import { PaintBrushIcon, CalendarDaysIcon, MapPinIcon } from '@heroicons/react/24/solid';
 
 const App: React.FC = () => {
-  // Default romantic background - using a dark starry placeholder initially
-  const [bgImage, setBgImage] = useState<string>('https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?q=80&w=2013&auto=format&fit=crop');
+  // 默认使用一张高质量的暗调油画风格星空图，符合 Apple 的深色审美
+  const [bgImage, setBgImage] = useState<string>('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=2070&auto=format&fit=crop');
   const [imgStatus, setImgStatus] = useState<LoadingState>(LoadingState.IDLE);
 
   const handleGenerateBackground = useCallback(async () => {
@@ -18,82 +18,117 @@ const App: React.FC = () => {
       setImgStatus(LoadingState.SUCCESS);
     } catch (e) {
       setImgStatus(LoadingState.ERROR);
-      // Fallback if API fails
-      setBgImage('https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?q=80&w=2065&auto=format&fit=crop');
     }
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden text-white selection:bg-rose-500 selection:text-white font-serif">
-      {/* Background Layer */}
+    <div className="relative min-h-screen w-full bg-black font-sans selection:bg-ios-blue selection:text-white overflow-x-hidden">
+      
+      {/* Dynamic Background Layer */}
       <div 
-        className="fixed inset-0 z-0 transition-all duration-1000 ease-in-out"
+        className="fixed inset-0 z-0 transition-all duration-[2000ms] ease-in-out"
         style={{
           backgroundImage: `url(${bgImage})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          opacity: 0.7,
-          filter: 'contrast(1.1) saturate(1.1)' // Enhance oil painting look
+          opacity: 0.6, // Darkened for text legibility
+          filter: 'blur(0px) contrast(1.05)',
         }}
       />
-      
-      {/* Overlay Gradient for Readability */}
-      <div className="fixed inset-0 z-0 bg-gradient-to-b from-slate-900/60 via-slate-900/30 to-slate-900 pointer-events-none" />
+      {/* Noise Texture for "Oil Painting" feel overlay */}
+      <div className="fixed inset-0 z-0 bg-black/40 mix-blend-overlay pointer-events-none" />
+      <div className="fixed inset-0 z-0 bg-gradient-to-t from-black via-black/50 to-transparent pointer-events-none" />
 
-      {/* Main Content */}
-      <main className="relative z-10 flex flex-col items-center w-full max-w-5xl mx-auto px-4 py-12 md:py-20 min-h-screen">
+      {/* Main Container */}
+      <main className="relative z-10 max-w-7xl mx-auto px-6 py-12 md:py-24 flex flex-col items-center">
         
-        {/* Header */}
-        <header className="text-center mb-16 animate-fade-in-down">
-          <div className="inline-block px-4 py-1 mb-4 border border-white/30 rounded-full bg-white/5 backdrop-blur-sm">
-             <span className="text-xs md:text-sm tracking-[0.2em] uppercase text-gray-200">Anniversary • 一周年纪念</span>
-          </div>
-          <h1 className="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-100 to-gray-300 drop-shadow-[0_4px_4px_rgba(0,0,0,0.5)] mb-6">
-            Rain & Jane
-          </h1>
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6 text-gray-200 font-sans tracking-wide text-sm md:text-base bg-black/20 p-4 rounded-xl backdrop-blur-sm border border-white/10">
-            <div className="flex items-center gap-2">
-              <span className="text-blue-300">相识:</span>
-              <span>2024年11月15日</span>
+        {/* 1. Hero Title Section */}
+        <section className="w-full text-center mb-24 animate-slide-up">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/20 bg-white/5 backdrop-blur-md mb-6">
+                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                <span className="text-[10px] uppercase tracking-widest font-semibold text-ios-gray">Celebrating Love</span>
             </div>
-            <span className="hidden md:inline text-white/30">|</span>
-            <div className="flex items-center gap-2">
-              <span className="text-rose-400">在一起:</span>
-              <span>2024年12月22日</span>
-            </div>
-          </div>
-        </header>
-
-        {/* Timer Section */}
-        <section className="w-full mb-16">
-          <div className="text-center mb-6">
-            <h3 className="italic text-2xl text-star-gold drop-shadow-md">我们相爱的时光</h3>
-          </div>
-          <TimeCounter />
+            
+            <h1 className="text-6xl md:text-9xl font-bold tracking-tighter text-white mb-4 drop-shadow-2xl">
+                Rain <span className="text-ios-gray font-light">&</span> Jane
+            </h1>
+            <p className="text-xl md:text-2xl text-ios-gray font-light tracking-wide max-w-2xl mx-auto">
+                Capturing the moments since <span className="text-white font-medium">2024</span>.
+            </p>
         </section>
 
-        {/* Background Generator Control */}
-        <div className="mb-12 flex flex-col items-center">
-            <button 
-                onClick={handleGenerateBackground}
-                disabled={imgStatus === LoadingState.LOADING}
-                className="flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 transition-all text-sm font-sans shadow-lg hover:shadow-star-gold/20"
-            >
-                <PhotoIcon className={`w-5 h-5 ${imgStatus === LoadingState.LOADING ? 'animate-pulse text-star-gold' : 'text-gray-200'}`} />
-                <span className="tracking-wide">
-                    {imgStatus === LoadingState.LOADING ? '正在绘制梦境...' : '生成油画风格背景 (Gemini)'}
-                </span>
-            </button>
-            {imgStatus === LoadingState.ERROR && <span className="text-xs text-red-400 block mt-2 text-center">生成失败，请检查 API Key</span>}
+        {/* 2. The Grid (Bento Box Layout) */}
+        <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-6 animate-slide-up" style={{ animationDelay: '0.2s' }}>
+            
+            {/* Box A: Main Timer (Spans 8 columns) */}
+            <div className="md:col-span-8 md:row-span-2">
+                 <div className="h-full w-full p-2">
+                    <div className="flex items-center gap-2 mb-4 pl-2">
+                         <CalendarDaysIcon className="w-5 h-5 text-ios-gray" />
+                         <h2 className="text-xs font-bold uppercase tracking-widest text-ios-gray">Timeline</h2>
+                    </div>
+                    <TimeCounter />
+                 </div>
+            </div>
+
+            {/* Box B: Date Info (Spans 4 columns) */}
+            <div className="md:col-span-4 h-64 glass-morphism rounded-3xl p-8 flex flex-col justify-center glass-card-hover relative overflow-hidden">
+                <div className="relative z-10">
+                    <div className="mb-6">
+                        <span className="text-xs font-bold text-ios-gray uppercase tracking-widest block mb-1">First Met</span>
+                        <span className="text-2xl text-white font-semibold">Nov 15, 2024</span>
+                    </div>
+                    <div>
+                        <span className="text-xs font-bold text-ios-gray uppercase tracking-widest block mb-1">Official Date</span>
+                        <span className="text-2xl text-white font-semibold">Dec 22, 2024</span>
+                    </div>
+                </div>
+                <MapPinIcon className="absolute bottom-4 right-4 w-24 h-24 text-white/5 rotate-12" />
+            </div>
+
+            {/* Box C: Image Generator (Spans 4 columns) */}
+            <div className="md:col-span-4 h-auto min-h-[300px] glass-morphism rounded-3xl p-8 flex flex-col justify-between glass-card-hover group">
+                 <div>
+                    <div className="flex items-center gap-2 mb-2">
+                        <PaintBrushIcon className="w-5 h-5 text-white" />
+                        <span className="text-xs font-bold text-ios-gray uppercase tracking-widest">Atmosphere</span>
+                    </div>
+                    <h3 className="text-2xl font-semibold text-white leading-tight mb-2">
+                        Oil Painting Generator
+                    </h3>
+                    <p className="text-sm text-ios-gray mb-6">
+                        Use Gemini AI to render a starry night, river, and forest in thick impasto style.
+                    </p>
+                 </div>
+
+                 <button 
+                    onClick={handleGenerateBackground}
+                    disabled={imgStatus === LoadingState.LOADING}
+                    className="w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-white text-sm font-medium transition-all flex items-center justify-center gap-2"
+                 >
+                    {imgStatus === LoadingState.LOADING ? (
+                        <>
+                            <div className="w-4 h-4 border-2 border-white/50 border-t-white rounded-full animate-spin"></div>
+                            <span>Rendering...</span>
+                        </>
+                    ) : (
+                        'Re-imagine Scene'
+                    )}
+                 </button>
+            </div>
+
+            {/* Box D: Love Letter (Spans 8 columns) */}
+            <div className="md:col-span-8 min-h-[300px]">
+                 <LoveLetter />
+            </div>
+
         </div>
 
-        {/* Love Letter Section */}
-        <LoveLetter />
-
         {/* Footer */}
-        <footer className="mt-auto pt-16 text-center text-white/40 text-xs font-sans font-light">
-          <p className="mb-2">星河长明，爱意永存</p>
-          <p>Created for Rain & Jane</p>
+        <footer className="mt-24 mb-12 text-center">
+            <p className="text-xs text-ios-gray font-medium uppercase tracking-[0.2em] opacity-50">
+                Designed for Rain & Jane • One Year Anniversary
+            </p>
         </footer>
 
       </main>

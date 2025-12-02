@@ -1,35 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rain & Jane | Anniversary</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <script>
       tailwind.config = {
         theme: {
           extend: {
             fontFamily: {
               serif: ['"Playfair Display"', 'serif'],
-              sans: ['"Lato"', 'sans-serif'],
+              sans: ['"Inter"', 'system-ui', 'sans-serif'],
             },
             colors: {
-              'deep-blue': '#0f172a',
-              'star-gold': '#ffd700',
-              'love-red': '#e11d48',
+              'ios-bg': '#000000',
+              'ios-card': 'rgba(28, 28, 30, 0.6)',
+              'ios-blue': '#2997FF',
+              'ios-gray': '#86868b',
+              'ios-white': '#f5f5f7',
+            },
+            backdropBlur: {
+              'xs': '2px',
             },
             animation: {
-              'fade-in': 'fadeIn 1s ease-out',
-              'fade-in-down': 'fadeInDown 1s ease-out',
+              'float': 'float 6s ease-in-out infinite',
+              'fade-in': 'fadeIn 1s ease-out forwards',
+              'slide-up': 'slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
             },
             keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
               fadeIn: {
                 '0%': { opacity: '0' },
                 '100%': { opacity: '1' },
               },
-              fadeInDown: {
-                '0%': { opacity: '0', transform: 'translateY(-20px)' },
+              slideUp: {
+                '0%': { opacity: '0', transform: 'translateY(40px)' },
                 '100%': { opacity: '1', transform: 'translateY(0)' },
               }
             }
@@ -39,13 +52,32 @@
     </script>
     <style>
       body {
-        background-color: #0f172a;
-        color: #f8fafc;
+        background-color: #000000;
+        color: #f5f5f7;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
       }
-      .glass-panel {
-        background: rgba(15, 23, 42, 0.6);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+      /* 隐藏滚动条但保留功能 */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .glass-morphism {
+        background: rgba(30, 30, 30, 0.4);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .glass-card-hover {
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+      .glass-card-hover:hover {
+        transform: scale(1.02);
+        background: rgba(40, 40, 40, 0.5);
+        border-color: rgba(255, 255, 255, 0.15);
       }
     </style>
   <script type="importmap">
@@ -62,7 +94,6 @@
 </head>
   <body>
     <div id="root"></div>
-    <!-- 关键修复：添加入口文件引用 -->
     <script type="module" src="./index.tsx"></script>
   </body>
 </html>

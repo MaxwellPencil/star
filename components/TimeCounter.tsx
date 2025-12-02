@@ -20,36 +20,57 @@ const TimeCounter: React.FC = () => {
     };
 
     const timer = setInterval(calculateTime, 1000);
-    calculateTime(); // Initial call
+    calculateTime();
 
     return () => clearInterval(timer);
   }, []);
 
+  // Apple-style clean typography component
+  const TimeBlock = ({ value, label, primary = false }: { value: number, label: string, primary?: boolean }) => (
+    <div className={`flex flex-col items-start justify-center h-full pl-6 ${primary ? 'col-span-2' : ''}`}>
+      <span className={`font-sans font-medium tracking-tighter ${primary ? 'text-6xl md:text-8xl bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent' : 'text-3xl md:text-4xl text-gray-200'}`}>
+        {value.toString().padStart(2, '0')}
+      </span>
+      <span className="text-xs md:text-sm font-medium text-ios-gray uppercase tracking-widest mt-1">
+        {label}
+      </span>
+    </div>
+  );
+
   return (
-    <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-center p-8 glass-panel rounded-2xl mx-4 shadow-2xl border-t border-white/20">
-      <div className="flex flex-col min-w-[80px]">
-        <span className="text-4xl md:text-6xl font-serif font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-          {elapsed.days}
-        </span>
-        <span className="text-xs md:text-sm tracking-widest text-gray-300 mt-2">天</span>
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full h-full">
+      {/* 天数 - 占据主要视觉 */}
+      <div className="col-span-2 row-span-1 glass-morphism rounded-3xl h-32 md:h-40 glass-card-hover cursor-default">
+         <div className="flex flex-col justify-center h-full px-8">
+            <span className="text-6xl md:text-7xl font-semibold tracking-tighter text-white">
+                {elapsed.days}
+            </span>
+            <span className="text-sm text-ios-gray font-medium tracking-wide">DAYS TOGETHER</span>
+         </div>
       </div>
-      <div className="flex flex-col min-w-[80px]">
-        <span className="text-4xl md:text-6xl font-serif font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-          {elapsed.hours}
-        </span>
-        <span className="text-xs md:text-sm tracking-widest text-gray-300 mt-2">小时</span>
+
+      {/* 小时 */}
+      <div className="col-span-1 glass-morphism rounded-3xl h-32 md:h-40 glass-card-hover flex items-center justify-center">
+        <div className="text-center">
+            <span className="block text-3xl md:text-4xl font-medium text-white">{elapsed.hours}</span>
+            <span className="text-[10px] text-ios-gray font-bold tracking-widest uppercase">Hours</span>
+        </div>
       </div>
-      <div className="flex flex-col min-w-[80px]">
-        <span className="text-4xl md:text-6xl font-serif font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-          {elapsed.minutes}
-        </span>
-        <span className="text-xs md:text-sm tracking-widest text-gray-300 mt-2">分钟</span>
+
+      {/* 分钟 */}
+      <div className="col-span-1 glass-morphism rounded-3xl h-32 md:h-40 glass-card-hover flex items-center justify-center">
+        <div className="text-center">
+            <span className="block text-3xl md:text-4xl font-medium text-white">{elapsed.minutes}</span>
+            <span className="text-[10px] text-ios-gray font-bold tracking-widest uppercase">Mins</span>
+        </div>
       </div>
-      <div className="flex flex-col min-w-[80px]">
-        <span className="text-4xl md:text-6xl font-serif font-bold text-star-gold drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-          {elapsed.seconds}
+
+      {/* 秒数 - 底部长条 */}
+      <div className="col-span-2 md:col-span-4 glass-morphism rounded-3xl h-20 md:h-24 flex items-center px-8 justify-between glass-card-hover">
+        <span className="text-xs md:text-sm text-ios-gray font-bold tracking-[0.2em] uppercase">Seconds counting</span>
+        <span className="text-3xl md:text-4xl font-mono text-ios-blue tabular-nums">
+            {elapsed.seconds.toString().padStart(2, '0')}
         </span>
-        <span className="text-xs md:text-sm tracking-widest text-gray-300 mt-2">秒</span>
       </div>
     </div>
   );
